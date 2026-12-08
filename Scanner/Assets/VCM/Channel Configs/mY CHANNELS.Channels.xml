@@ -1,0 +1,148 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Channels>
+  <LoadDefinitionHelper ControllerType="10" OSFallback="12212156" />
+  <channel ParameterID="12" Interval="00:00:00.1000000" />
+  <channel ParameterID="4120" Interval="00:00:00.5000000" />
+  <channel ParameterID="35" Interval="00:00:00.2000000" />
+  <channel ParameterID="0" />
+  <channel ParameterID="2321" Interval="00:00:00.2000000" />
+  <channel ParameterID="2220" Interval="00:00:00.2000000" />
+  <channel ParameterID="2200" Interval="00:00:00.2000000" />
+  <channel ParameterID="2201" Interval="00:00:00.2000000" />
+  <channel ParameterID="2221" Interval="00:00:00.2000000" />
+  <channel ParameterID="2226" Interval="00:00:00.2000000" />
+  <channel ParameterID="2222" Interval="00:00:00.2000000" />
+  <channel ParameterID="2223" Interval="00:00:00.2000000" />
+  <channel ParameterID="2225" Interval="00:00:00.2000000" />
+  <channel ParameterID="2227" Interval="00:00:00.2000000" />
+  <channel ParameterID="2228" Interval="00:00:00.2000000" />
+  <channel ParameterID="2230" Interval="00:00:00.2000000" />
+  <channel ParameterID="2232" Interval="00:00:00.2000000" />
+  <channel ParameterID="2233" Interval="00:00:00.2000000" />
+  <channel ParameterID="2240" Interval="00:00:00.2000000" />
+  <channel ParameterID="0" />
+  <channel ParameterID="0" />
+  <channel ParameterID="0" />
+  <channel ParameterID="0" />
+  <channel ParameterID="0" />
+  <channel ParameterID="0" />
+  <channel ParameterID="0" />
+  <channel ParameterID="0" />
+  <channel ParameterID="0" />
+  <channel ParameterID="0" />
+  <channel ParameterID="0" />
+  <channel ParameterID="2113" Interval="00:00:00.2000000" />
+  <channel ParameterID="6200" Interval="00:00:00.2000000" />
+  <channel ParameterID="6201" Interval="00:00:00.2000000" />
+  <channel ParameterID="2510" Interval="00:00:00.2000000" />
+  <channel ParameterID="2511" Interval="00:00:00.2000000" />
+  <channel ParameterID="2630" Interval="00:00:00.2000000" />
+  <channel ParameterID="6010" Interval="00:00:00.2000000" />
+  <channel ParameterID="2320" Interval="00:00:00.2000000" />
+  <channel ParameterID="2130" Interval="00:00:05" />
+  <channel ParameterID="92" Interval="00:00:05" />
+  <channel ParameterID="2120" Interval="00:00:00.5000000" />
+  <channel ParameterID="31" Interval="00:00:05" />
+  <channel ParameterID="97" Interval="00:00:00.2000000" />
+  <channel ParameterID="98" Interval="00:00:00.2000000" />
+  <channel ParameterID="625" Interval="00:00:00.2000000" />
+  <channel ParameterID="99" Interval="00:00:00.2000000" />
+  <channel ParameterID="2700" Interval="00:00:00.2000000" />
+  <channel ParameterID="2131" Interval="00:00:05" />
+  <channel ParameterID="2140" Interval="00:00:00.2000000" />
+  <channel ParameterID="4" Interval="00:00:00.2000000" />
+  <channel ParameterID="67" Interval="00:00:00.2000000" />
+  <channel ParameterID="2229" Interval="00:00:00.2000000" />
+  <channel ParameterID="2231" Interval="00:00:00.2000000" />
+  <channel ParameterID="12869" Interval="00:00:01" />
+  <channel ParameterID="16" Interval="00:00:00.2000000" />
+  <channel ParameterID="411" Interval="00:00:00.2000000" />
+  <channel ParameterID="412" Interval="00:00:00.2000000" />
+  <channel ParameterID="2300" Interval="00:00:00.2000000" />
+  <channel ParameterID="2301" Interval="00:00:00.2000000" />
+  <channel ParameterID="80" Interval="00:00:10" />
+  <channel ParameterID="413" Interval="00:00:01" />
+  <channel ParameterID="414" Interval="00:00:01" />
+  <channel ParameterID="11" Interval="00:00:00.2000000" />
+  <channel ParameterID="771" Interval="00:00:00.2000000" />
+  <channel ParameterID="772" Interval="00:00:00.2000000" />
+  <channel ParameterID="2332" Interval="00:00:00.2000000" />
+  <channel ParameterID="612" Interval="00:00:10" />
+  <channel ParameterID="2330" Interval="00:00:00.2000000" />
+  <channel ParameterID="2513" Interval="00:00:00.2000000" />
+  <channel ParameterID="2518" Interval="00:00:00.2000000" />
+  <channel ParameterID="2516" Interval="00:00:00.2000000" />
+  <channel ParameterID="2514" Interval="00:00:00.2000000" />
+  <channel ParameterID="2517" Interval="00:00:00.2000000" />
+  <channel ParameterID="2522" Interval="00:00:00.2000000" />
+  <channel ParameterID="2515" Interval="00:00:00.2000000" />
+  <channel ParameterID="2641" Interval="00:00:00.5000000" />
+  <channel ParameterID="2610" Interval="00:00:00.2000000" />
+  <channel ParameterID="2640" Interval="00:00:00.5000000" />
+  <channel ParameterID="6000" Interval="00:00:00.2000000" />
+  <channel ParameterID="609" Interval="00:00:10" />
+  <channel ParameterID="93" Interval="00:00:00.2000000" />
+  <channel ParameterID="6210" Interval="00:00:00.2000000" />
+  <channel ParameterID="94" Interval="00:00:00.5000000" />
+  <channel ParameterID="21" Interval="00:00:00.2000000" />
+  <channel ParameterID="25" Interval="00:00:00.2000000" />
+  <channel ParameterID="26" Interval="00:00:00.2000000" />
+  <channel ParameterID="6301" Interval="00:00:00.5000000" />
+  <channel ParameterID="6300" Interval="00:00:00.5000000" />
+  <channel ParameterID="6310" Interval="00:00:00.5000000" />
+  <channel ParameterID="2158" Interval="00:00:00.2000000" />
+  <channel ParameterID="3000" Interval="00:00:00.2000000" />
+  <channel ParameterID="3001" Interval="00:00:00.2000000" />
+  <channel ParameterID="3130" Interval="00:00:00.5000000" />
+  <channel ParameterID="3015" Interval="00:00:00.2000000" />
+  <channel ParameterID="6001" Interval="00:00:00.2000000" />
+  <channel ParameterID="13" Interval="00:00:00.5000000" />
+  <channel ParameterID="5" Interval="00:00:05" />
+  <channel ParameterID="15" Interval="00:00:02" />
+  <channel ParameterID="14" Interval="00:00:00.1000000" />
+  <channel ParameterID="68" Interval="00:00:00.1000000" />
+  <channel ParameterID="20" Interval="00:00:00.1000000" />
+  <channel ParameterID="24" Interval="00:00:00.1000000" />
+  <channel ParameterID="3" Interval="00:00:00.1000000" />
+  <channel ParameterID="6" Interval="00:00:00.1000000" />
+  <channel ParameterID="7" Interval="00:00:00.1000000" />
+  <channel ParameterID="8" Interval="00:00:00.1000000" />
+  <channel ParameterID="9" Interval="00:00:00.1000000" />
+  <channel ParameterID="6020" Interval="00:00:01" />
+  <channel ParameterID="0" />
+  <channel ParameterID="14200" Interval="00:00:01" />
+  <channel ParameterID="17000" Interval="00:00:01" />
+  <channel ParameterID="4300" Interval="00:00:00.2000000" />
+  <channel ParameterID="4311" Interval="00:00:00.2000000" />
+  <channel ParameterID="4312" Interval="00:00:00.2000000" />
+  <channel ParameterID="4330" Interval="00:00:00.2000000" />
+  <channel ParameterID="14300" Interval="00:00:01" />
+  <channel ParameterID="4110" Interval="00:00:00.2000000" />
+  <channel ParameterID="4401" Interval="00:00:00.2000000" />
+  <channel ParameterID="4111" Interval="00:00:00.2000000" />
+  <channel ParameterID="4112" Interval="00:00:00.2000000" />
+  <channel ParameterID="51" Interval="00:00:01" />
+  <channel ParameterID="2100" Interval="00:00:01" />
+  <channel ParameterID="2210" Interval="00:00:00.2000000" />
+  <channel ParameterID="70" Interval="00:00:01" />
+  <channel ParameterID="17" Interval="00:00:00.2000000" />
+  <channel ParameterID="2701" Interval="00:00:00.2000000" />
+  <channel ParameterID="4100" Interval="00:00:05" />
+  <channel ParameterID="2705" Interval="00:00:00.2000000" />
+  <channel ParameterID="0" />
+  <channel ParameterID="0" />
+  <channel ParameterID="0" />
+  <channel ParameterID="0" />
+  <channel ParameterID="0" />
+  <channel ParameterID="0" />
+  <channel ParameterID="0" />
+  <channel ParameterID="0" />
+  <channel ParameterID="0" />
+  <channel ParameterID="0" />
+  <channel ParameterID="0" />
+  <channel ParameterID="0" />
+  <channel ParameterID="0" />
+  <channel ParameterID="0" />
+  <channel ParameterID="0" />
+  <channel ParameterID="0" />
+</Channels>
