@@ -4,7 +4,7 @@ using PcmHacking;
 
 namespace WrongWay;
 
-public sealed class LinuxSerialPort : IPort
+public sealed class PosixSerialPort : IPort
 {
     private readonly string name;
     private int fd=-1;
@@ -43,7 +43,7 @@ public sealed class LinuxSerialPort : IPort
         if((p.revents & (8|16|32))!=0) throw new IOException("Serial device disconnected or failed.");
         return result>0 && (p.revents & events)!=0;
     }
-    public LinuxSerialPort(string name) { this.name = name; }
+    public PosixSerialPort(string name) { this.name = name; }
     public override string ToString() {return name;}
     public Task OpenAsync(PortConfiguration configuration)
     {

@@ -80,6 +80,7 @@ static class LiveScanner
 
     public static string[] Ports()
     {
+        if (OperatingSystem.IsWindows()) return System.IO.Ports.SerialPort.GetPortNames().Order(StringComparer.Ordinal).ToArray();
         var paths = Directory.EnumerateFiles("/dev")
             .Where(path => path.StartsWith("/dev/ttyUSB", StringComparison.Ordinal) ||
                            path.StartsWith("/dev/ttyACM", StringComparison.Ordinal) ||
@@ -289,7 +290,7 @@ static class LiveScanner
     private static async Task WithVehicle(string portName, Action<string> status, CancellationToken token,
         Func<Vehicle, ScannerLogger, Task> run)
     {
-        if (!portName.StartsWith("/dev/", StringComparison.Ordinal))
+        if (!OperatingSystem.IsWindows() && !portName.StartsWith("/dev/", StringComparison.Ordinal))
             throw new IOException("Enter the adapter’s Linux device path, such as /dev/ttyUSB0.");
         Thread.CurrentThread.CurrentCulture = CultureInfo.InvariantCulture;
         var logger = new ScannerLogger(status);

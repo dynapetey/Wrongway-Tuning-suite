@@ -17,7 +17,7 @@ sealed partial class ScannerWindow : Window
     private static readonly IBrush Muted = DeskUi.Muted;
     private static readonly IBrush Accent = DeskUi.Blue;
     private static readonly IBrush Warning = DeskUi.Alert;
-    private static readonly string PcmLauncher = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "PCM", "launch.sh"));
+    private static readonly string PcmLauncher = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "PCM", OperatingSystem.IsWindows() ? "launch.cmd" : "launch.sh"));
     private static readonly IBrush[] ChannelInks =
         TraceChart.SeriesBrushes;
     private readonly TextBlock sessionText = new();
@@ -26,7 +26,7 @@ sealed partial class ScannerWindow : Window
     private readonly TextBox filter = new() { Watermark = "Find a channel or PID" };
     private readonly CheckBox recordedOnly = new() { Content = "Recorded only", MinHeight = 22 };
     private readonly CheckBox ecmOnly = new() { Content = "ECM-supported", MinHeight = 22, IsEnabled = false };
-    private readonly TextBox port = new() { Width = 170, Watermark = "/dev/ttyUSB0" };
+    private readonly TextBox port = new() { Width = 170, Watermark = OperatingSystem.IsWindows() ? "COM3" : "/dev/ttyUSB0" };
     private readonly ComboBox adapterMode = new() { ItemsSource = new[] { "Serial (OBDX DVI)", "J2534 (Linux VPW)" }, SelectedIndex = 0, Width = 168 };
     private bool UsesJ2534 => adapterMode.SelectedIndex == 1;
     private readonly ComboBox profile = new() { ItemsSource = LiveScanner.ProfileChoices(), SelectedIndex = 0, Width = 220, MaxDropDownHeight = 320 };
@@ -263,6 +263,7 @@ sealed partial class ScannerWindow : Window
         recordedOnly.IsCheckedChanged += (_, _) => PopulateChannels();
         ecmOnly.IsCheckedChanged += (_, _) => PopulateChannels();
         port.TextChanged += (_, _) => ClearPidDiscovery();
+        if (OperatingSystem.IsWindows()) adapterMode.ItemsSource = new[] { "Serial (OBDX DVI)" };
         adapterMode.SelectionChanged += (_, _) =>
         {
             ClearPidDiscovery();
@@ -1035,7 +1036,8 @@ sealed partial class ScannerWindow : Window
         SetStatus("PCM & flashing is open. Close it to resume using the adapter here.");
         try
         {
-            var start = new ProcessStartInfo("/bin/sh") { UseShellExecute = false, RedirectStandardError = true };
+            var start = new ProcessStartInfo(OperatingSystem.IsWindows() ? "cmd.exe" : "/bin/sh") { UseShellExecute = false, RedirectStandardError = true };
+            if (OperatingSystem.IsWindows()) start.ArgumentList.Add("/c");
             start.ArgumentList.Add(PcmLauncher);
             start.ArgumentList.Add("--pcm-only");
             if (port.Text?.Trim() is { Length: > 0 } device)

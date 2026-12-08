@@ -1,5 +1,6 @@
 """Subprocess bridge with structured progress and reviewable prompts."""
 from pathlib import Path
+import os
 import hashlib
 import json
 import queue
@@ -26,6 +27,8 @@ class BackendRunner:
         return self.running and (self.operation.startswith('write-') or self.operation == 'recover-p59')
 
     def command(self, operation, options):
+        if os.name == 'nt':
+            raise RuntimeError('PCM hardware operations are unavailable in this Windows build. Use the scanner COM-port connection for live scanning; PCM flashing requires the Linux backend.')
         if not shutil.which('mono'):
             raise RuntimeError('Install Mono using install.sh to enable PCM operations.')
         executable = ROOT / 'backend/wrongway-pcm.exe'
