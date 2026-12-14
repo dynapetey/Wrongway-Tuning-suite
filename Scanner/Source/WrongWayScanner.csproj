@@ -21,6 +21,9 @@
     <PackageReference Include="System.IO.Ports" Version="10.0.5" />
     <Reference Include="PcmLibrary" HintPath="ThirdParty/PcmLibrary.dll" />
     <Content Include="Assets/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="Assets/AI-Evidence-Rev8l/*.py" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <!-- Private calibration evidence is explicitly opt-in for local builds only. -->
+    <Content Include="Assets/AI-Evidence-Rev8l/evidence/**/*" Condition="'$(IncludePrivateAiEvidence)' == 'true'" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" ExcludeFromSingleFile="true" />
     <Content Include="../Assets/VCM/**/*.xml;../Assets/VCM/**/*.cfg"
              Link="Assets/VCM/%(RecursiveDir)%(Filename)%(Extension)"
              CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
@@ -37,3 +40,4 @@
     </ItemGroup>
   </Target>
 </Project>
+

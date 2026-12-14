@@ -23,7 +23,7 @@ sealed record LiveChannelChoice(string Id, string Name, string[] Units, int Byte
 static class LiveScanner
 {
     private static readonly string Assets = Path.Combine(AppContext.BaseDirectory, "Assets");
-    public static readonly string[] Profiles = ["WrongWayP59", "Basics", "FuelTrims"];
+    public static readonly string[] Profiles = ["WrongWayP59", "Basics", "FuelTrims", "AI Idle P59"];
 
     public const string Custom = "Custom";
     public const string VcmPrefix = "VCM: ";
@@ -337,3 +337,4 @@ static class LiveScanner
         public void StatusUpdateReset() { }
     }
 }
+

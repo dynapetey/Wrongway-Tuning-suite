@@ -115,6 +115,7 @@ sealed partial class ScannerWindow : Window
         pcmToolsButton = Button("PCM & flashing", OpenPcmTools);
         var pcmToolsMenu = DeskUi.Action("PCM & flashing", pcmToolsButton);
         pcmToolsMenu.IsVisible = File.Exists(PcmLauncher);
+        var aiIdleButton = Button("AI Idle", OpenAiIdle);
         var tuneButton = Button("Tune BIN", async () =>
         {
             var editor = new TuneWindow(CurrentHistogramSnapshot, ImportHistogramAxes) { WindowStartupLocation = WindowStartupLocation.CenterOwner };
@@ -155,7 +156,7 @@ sealed partial class ScannerWindow : Window
                     DeskUi.Action("Save layout as…", Button("Save layout as", SaveLayout)),
                     DeskUi.Action("Load layout…", Button("Load layout", LoadLayout)),
                     DeskUi.Action("Reset to defaults…", Button("Reset layout", ResetLayout))),
-                DeskUi.Menu("_Tools", DeskUi.Action("Maths", mathsButton), DeskUi.Action("Wideband AFR", widebandButton),
+                DeskUi.Menu("_Tools", DeskUi.Action("AI Idle", aiIdleButton), DeskUi.Action("Maths", mathsButton), DeskUi.Action("Wideband AFR", widebandButton),
                     DeskUi.Action("VCM Controls & Special Functions…", vcmControls),
                     DeskUi.Action("Telemetry Hub…", telemetryHubButton),
                     pcmToolsMenu, DeskUi.Action("LM7 to ’95 F-150 wiring guide…",
@@ -163,7 +164,7 @@ sealed partial class ScannerWindow : Window
             }
         };
         var toolbar = Row(openButton, exportButton, recordButton, stopButton, codesButton,
-            histogramButton, mathsButton, widebandButton, telemetryHubButton, tuneButton);
+            histogramButton, mathsButton, widebandButton, telemetryHubButton, tuneButton, aiIdleButton);
         var hardwareRow = Row(DeskUi.Section("OBDX PRO GT"), adapterMode, port, refreshPorts, gtButton, discoverPidsButton,
             DeskUi.Label("Profile", 12, Muted), profile, editLive);
 
@@ -865,6 +866,8 @@ sealed partial class ScannerWindow : Window
             SetStatus("Set up a custom profile in Edit live channels first.", true);
             return;
         }
+        aiSessionOs = null;
+        aiLastFrameUtc = default;
         uint? recordedOs = null;
         while (liveQueue.TryDequeue(out _)) { }
         Interlocked.Exchange(ref liveQueueSize, 0);
@@ -874,7 +877,7 @@ sealed partial class ScannerWindow : Window
         {
             if (UsesJ2534)
             {
-                if (selection == LiveScanner.Custom || selection.StartsWith(LiveScanner.VcmPrefix, StringComparison.Ordinal))
+                if (selection == "AI Idle P59" || selection == LiveScanner.Custom || selection.StartsWith(LiveScanner.VcmPrefix, StringComparison.Ordinal))
                     throw new NotSupportedException("Use the native OBDX mode for VCM and custom GM-enhanced profiles. J2534 supports FuelTrims and Basics.");
                 await J2534Gt.Record(device, selection, path, PostStatus,
                     reading => QueueLive(next, reading), token);
@@ -884,7 +887,7 @@ sealed partial class ScannerWindow : Window
                     os =>
                     {
                         recordedOs = os;
-                        Dispatcher.UIThread.Post(() => IdentifyOs(os));
+                        Dispatcher.UIThread.Post(() => { aiSessionOs = os; IdentifyOs(os); });
                     },
                     reading => QueueLive(next, reading), token);
         }, recording: true);
@@ -945,6 +948,7 @@ sealed partial class ScannerWindow : Window
                 next.Channels.Add(new Channel(i, column.Pid, column.Name, column.Unit));
             }
         }
+        aiLastFrameUtc = DateTimeOffset.UtcNow;
         next.NoteFrame(reading.Time);
         for (int i = 0; i < reading.Values.Length; i++)
             next.Channels[i].Readings.Add(reading.Values[i]);
@@ -1235,3 +1239,4 @@ sealed partial class ScannerWindow : Window
         grid.Children.Add(child);
     }
 }
+

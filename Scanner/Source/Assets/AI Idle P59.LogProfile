@@ -1,0 +1,22 @@
+<LogProfile>
+  <PidParameters>
+    <PidParameter id="EngineSpeed" units="RPM" zoom="True"/>
+    <PidParameter id="DesiredIdleSpeed" units="RPM" zoom="True"/>
+    <PidParameter id="VehicleSpeedSensor" units="kph" zoom="False"/>
+    <PidParameter id="ECTSensor" units="°C" zoom="False"/>
+    <PidParameter id="IATSensor" units="°C" zoom="False"/>
+    <PidParameter id="MAPSensor" units="kPa" zoom="True"/>
+    <PidParameter id="MAFSensor" units="g/s" zoom="True"/>
+    <PidParameter id="IgnitionTiming" units="°" zoom="True"/>
+    <PidParameter id="KnockRetardDegrees" units="°" zoom="True"/>
+    <PidParameter id="ACHighSidePressureSensor" units="Volts" zoom="True"/>
+    <PidParameter id="FuelSystemStatus" units="Raw" zoom="False"/>
+    <PidParameter id="ShortTermFTLeftBank" units="%" zoom="False"/>
+    <PidParameter id="LongTermFTLeftBank" units="%" zoom="False"/>
+    <PidParameter id="ShortTermFTRightBank" units="%" zoom="False"/>
+    <PidParameter id="LongTermFTRightBank" units="%" zoom="False"/>
+  </PidParameters>
+  <RamParameters/>
+  <MathParameters/>
+</LogProfile>
+

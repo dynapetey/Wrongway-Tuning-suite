@@ -99,3 +99,12 @@ Use the [0.4.9 live ISO release](https://github.com/dynapetey/Wrongway-Tuning-su
 for the latest scanner and **Scan → Read ECM PIDs**. It opens the scanner
 automatically and includes the Linux PCM Hammer backend. See the [ISO instructions](LiveUsbCreator/README.md#linux-live-iso)
 for writable USB and VM boot, checksums, and how to rebuild the image.
+
+
+## AI Idle review (P59 OS 12587811)
+
+Open **Tools → AI Idle**, select the **AI Idle P59** profile, and record through the native scanner. The bridge reviews the same scan session; it does not open another adapter. Automatic review is opt-in and runs every 30 seconds while recording. It is advisory-only; no PCM write or calibration edit is implemented.
+
+Python 3 and local Ollama with `qwen2.5:1.5b` are required for AI review. The operator-selected Rev8l evidence data is private and is intentionally excluded from this public repository and publish outputs. Copy the exact private evidence folder supplied with the operator’s evidence package into `Assets/AI-Evidence-Rev8l/evidence/` next to the installed scanner assets. The bridge checks the pinned BIN hash, OS, additive checksums and 14 locked definitions; without matching private evidence it fails closed. Never substitute an unrelated BIN or upload evidence to this repository.
+
+The selected working image is not authenticated stock or proof of installed PCM contents. No controller writes, live vehicle safety validation, or performance guarantees are implied. Run `WrongWayScanner --self-test` for scanner regression checks and synthetic AI bridge validation (no local model or private evidence required for synthetic checks).

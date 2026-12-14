@@ -5,3 +5,8 @@
 **/__pycache__/
 *.pyc
 *.tar.gz
+
+
+# Private AI Idle data: never commit operator BINs, XDFs, reports or profile.
+/Scanner/Source/Assets/AI-Evidence-Rev8l/evidence/
+/Scanner/Source/Assets/AI-Evidence-Rev8l/results/

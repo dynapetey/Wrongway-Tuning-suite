@@ -21,6 +21,7 @@ static class Program
             if (args is ["--self-test"] or ["--self-test", _])
             {
                 Console.WriteLine($"Live profile checks passed ({LiveScanner.SelfTest()} channels).");
+                AiIdleBridge.SelfTest();
                 ScannerLayout.SelfTest();
                 ImperialUnits.SelfTest();
                 Console.WriteLine("Layout persistence and histogram checks passed.");
@@ -276,3 +277,4 @@ sealed class ScannerApp : Application
         base.OnFrameworkInitializationCompleted();
     }
 }
+
