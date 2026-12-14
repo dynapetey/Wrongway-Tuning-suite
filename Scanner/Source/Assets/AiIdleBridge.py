@@ -92,25 +92,40 @@ def _review(p,c,generate=None):
     mode=p.get("mode","baseline")
     rows,mapped,ambiguous,unknown=align(p)
     summary=summarize(rows)
+    # Separate diagnostic inference eligibility from calibration evidence sufficiency.
+    # Historical, partial and stale snapshots can still be reviewed as diagnostics.
     blockers=[]
-    if mode!="scanner-live":blockers.append("No fresh live scan; recorded data cannot verify installed calibration.")
-    if mode=="scanner-live" and p.get("os")!=OS:blockers.append("OS 12587811 not identified in this recording session.")
-    if summary["stationary_idle_candidates"]<10:blockers.append("Insufficient aligned stationary running samples (need RPM, desired RPM, and vehicle speed).")
+    flags=[]
+    if mode not in ("scanner-live","scanner-stale","scanner-recorded"):
+        blockers.append("No telemetry review requested.")
+    if len(rows)<2:
+        blockers.append("Fewer than two distinct aligned RPM samples; no usable telemetry.")
+    if p.get("os") is not None and p.get("os")!=OS:
+        blockers.append("Source identifies a different PCM OS; P59 12587811 baseline cannot be applied.")
+    if mode!="scanner-live":
+        flags.append("Recorded or stale snapshot is historical evidence, not a fresh live measurement or proof of installed calibration.")
+    elif p.get("os")!=OS:
+        flags.append("OS identity unknown for this recording session; do not attribute it to Rev8l.")
+
+    if summary["stationary_idle_candidates"]<10:flags.append("Insufficient aligned stationary running samples (need RPM, desired RPM, and vehicle speed).")
     for k in ("ect","maf","map","spark","kr","wb_volts","fuel_status"):
-        if k not in mapped:blockers.append("Missing unambiguous channel: "+k)
-    if rows and (not number(p.get("end")) or p["end"]-rows[-1]["time"]>1500):blockers.append("RPM stream is stale.")
+        if k not in mapped:flags.append("Missing unambiguous channel: "+k)
+    if rows and (not number(p.get("end")) or p["end"]-rows[-1]["time"]>1500):flags.append("RPM stream is stale.")
     candidate=[r for r in rows if 600<=r["rpm"]<=1200 and number(r.get("speed")) and abs(r["speed"])<.1 and number(r.get("desired")) and 600<=r["desired"]<=1200]
     required=("ect","maf","map","spark","kr","wb_volts","fuel_status")
     complete=[r for r in candidate if all(k in r for k in required) and .05<r["wb_volts"]<4.95]
-    if len(complete)<10:blockers.append("Fewer than ten idle candidates with fresh complete required telemetry and non-rail wideband.")
-    if candidate and any(r.get("kr",0)>0 for r in candidate):blockers.append("Knock retard reported; investigate before tuning.")
-    if candidate and any(not 0<r.get("ect",-1)<110 for r in complete):blockers.append("Coolant reading outside review window.")
+    if len(complete)<10:flags.append("Fewer than ten idle candidates with fresh complete required telemetry and non-rail wideband.")
+    if candidate and any(r.get("kr",0)>0 for r in candidate):flags.append("Knock retard reported; investigate before tuning.")
+    if candidate and any(not 0<r.get("ect",-1)<110 for r in complete):flags.append("Coolant reading outside review window.")
     result={"mode":mode,"source":p.get("source"),"session_os":p.get("os"),"baseline":b,
           "factory_reference_verified":False,"actual_pcm_flash_verified":False,
           "pcm_writes":False,"protected_entries":c["locked_protection_titles"],
           "operator_reported_build":c["engine"],"wideband_formula":"volts / 0.5 + 9.57; reject rails",
           "mapped_channels":mapped,"ambiguous_channels":ambiguous,"other_recorded_channels":unknown,
           "complete_idle_candidates":len(complete),"telemetry":summary,"inference_blockers":blockers,
+          "diagnostic_quality_flags":flags,
+          "diagnostic_scope":"live_candidate_diagnostics" if mode=="scanner-live" and not flags and not blockers else "limited_or_historical_diagnostics",
+          "calibration_write_authorized":False,
           "model":{"state":"not_run","model":"qwen2.5:1.5b","pcm_control":False}}
     if not blockers:
         if generate is None:
@@ -119,8 +134,9 @@ def _review(p,c,generate=None):
                 "The selected working baseline is NOT verified factory or actual flash. Stock injectors and wideband accuracy are operator reports. "
                 "Do not propose numeric calibration adjustments, write addresses, commands, protection changes, or claim safety. "
                 "Do not treat zero trims as proof of correct fueling. Report evidence, uncertainty, and what to inspect next. "
-                "Gear and accelerator interlocks are not verified. Use only the supplied telemetry and pinned evidence.\n"
-                +json.dumps({"telemetry":summary,"working_idle_catalog":c["working_idle_catalog"],"locked_protections":c["locked_protection_titles"],"engine":c["engine"],"blockers":c["blockers"]},ensure_ascii=True,allow_nan=False))
+                "Gear and accelerator interlocks are not verified. Use only the supplied telemetry and pinned evidence. "
+                "Source mode, session OS and diagnostic quality flags are material. Report limitations and missing channels. Never present historical or stale data as live, infer closed loop from raw status, or assign historical data to Rev8l.\n"
+                +json.dumps({"source_mode":mode,"session_os":p.get("os"),"diagnostic_quality_flags":flags,"telemetry":summary,"working_idle_catalog":c["working_idle_catalog"],"locked_protections":c["locked_protection_titles"],"engine":c["engine"],"blockers":c["blockers"]},ensure_ascii=True,allow_nan=False))
         try:result["model"]=generate(prompt,"qwen2.5:1.5b")
         except Exception as e:result["model"]={"state":"unavailable","model":"qwen2.5:1.5b","detail":str(e),"pcm_control":False}
     return result
@@ -139,9 +155,20 @@ def self_test():
     assert not r["inference_blockers"] and r["model"]["state"]=="mocked" and not r["pcm_writes"]
     assert r["telemetry"]["wideband_candidate_afr"]["mean"]==14.57
     assert r["telemetry"]["idle_metrics"]["ect"]==90
-    for q in (dict(p,mode="scanner-recorded"),dict(p,os=None),dict(p,os=1),dict(p,mode="scanner-stale"),dict(p,end=30000),dict(p,channels=channels[:-1]),dict(p,channels=channels+[channels[0]]),dict(p,channels=channels[:-2]+[ch("A/C High Side Pressure Sensor","kPa",2.5),channels[-1]]),dict(p,channels=channels[:-2]+[ch("A/C High Side Pressure Sensor","Volts",5),channels[-1]])):
-        rs=_review(q,fixture,mock);assert rs["inference_blockers"] and rs["model"]["state"]=="not_run" and not rs["pcm_writes"]
-    assert len(calls)==1
+    # Recorded and incomplete logs now receive diagnostic inference; no write authority.
+    for q in (dict(p,mode="scanner-recorded"),dict(p,os=None),dict(p,mode="scanner-stale"),
+              dict(p,end=30000),dict(p,channels=channels[:-1]),
+              dict(p,channels=channels[:-2]+[ch("A/C High Side Pressure Sensor","kPa",2.5),channels[-1]]),
+              dict(p,channels=channels[:-2]+[ch("A/C High Side Pressure Sensor","Volts",5),channels[-1]]),
+              dict(p,channels=[channels[0]])):
+        rs=_review(q,fixture,mock)
+        assert not rs["inference_blockers"] and rs["diagnostic_quality_flags"] and rs["model"]["state"]=="mocked"
+        assert not rs["pcm_writes"] and not rs["calibration_write_authorized"]
+        assert rs["diagnostic_scope"]=="limited_or_historical_diagnostics"
+    for q in (dict(p,os=1),dict(p,channels=channels+[channels[0]]),dict(p,channels=[]),dict(p,mode="baseline")):
+        rs=_review(q,fixture,mock)
+        assert rs["inference_blockers"] and rs["model"]["state"]=="not_run" and not rs["pcm_writes"]
+    assert len(calls)==9
     assert _review({"mode":"baseline","channels":[]},fixture,mock)["model"]["state"]=="not_run"
     # Production path must either verify real private evidence or fail closed, never use synthetic context.
     if (ROOT/"evidence"/"sources.json").is_file():
@@ -152,9 +179,9 @@ def self_test():
         try:review(p,mock)
         except RuntimeError as e:assert "Private Rev8l evidence is missing" in str(e)
         else:raise AssertionError("Missing private evidence did not block production review")
-        assert len(calls)==1
+        assert len(calls)==9
         print("Private Rev8l evidence absent: production inference blocked as designed.")
-    print("AI Idle bridge: synthetic validation scenarios passed; units, stale/OS gates, no PCM writes.")
+    print("AI Idle bridge: synthetic validation scenarios passed; recorded/partial diagnostics, wrong-OS rejection, units, no PCM writes.")
 if __name__=="__main__":
     if "--self-test" in sys.argv:self_test()
     else:
